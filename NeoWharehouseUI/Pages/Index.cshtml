@@ -1,0 +1,27 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home page";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-3">
+            <div class="bg-light p-3" style="min-height: 100vh;">
+                <h4>Navigation</h4>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item"><a href="/Customers" class="text-decoration-none">Manage Customers</a></li>
+                    <li class="list-group-item"><a href="/Orders" class="text-decoration-none">Manage Orders</a></li>
+                    <li class="list-group-item"><a href="/Products" class="text-decoration-none">Manage Products</a></li>
+                    <li class="list-group-item"><a href="/Suppliers" class="text-decoration-none">Manage Suppliers</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="col-md-9">
+            <div class="text-center">
+                <h1 class="display-4">NeoWarehouse Management</h1>
+                <p>Manage your warehouse data.</p>
+            </div>
+        </div>
+    </div>
+</div>

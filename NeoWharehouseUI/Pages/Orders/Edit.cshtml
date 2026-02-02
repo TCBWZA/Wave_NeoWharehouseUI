@@ -1,0 +1,237 @@
+@page "{id}"
+@model NeoWharehouseUI.Pages.Orders.EditModel
+@{
+    ViewData["Title"] = "Edit Order";
+}
+
+<h1>Edit Order</h1>
+
+<div class="row">
+    <div class="col-md-6">
+        <form method="post">
+            <div asp-validation-summary="All" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="Order.SupplierId" class="control-label"></label>
+                <select asp-for="Order.SupplierId" class="form-control" asp-items="@(new SelectList(Model.Suppliers, "Id", "Name"))"></select>
+                <span asp-validation-for="Order.SupplierId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="CustomerId" class="control-label">Customer</label>
+                <input id="customerInput" list="customers" class="form-control" placeholder="Search and select customer" />
+                <datalist id="customers">
+                    @foreach (var customer in Model.Customers)
+                    {
+                        <option value="@customer.Name" data-id="@customer.Id"></option>
+                    }
+                </datalist>
+                <input type="hidden" asp-for="CustomerId" id="customerIdHidden" />
+                <span asp-validation-for="CustomerId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Order.OrderStatus" class="control-label"></label>
+                <select asp-for="Order.OrderStatus" class="form-control">
+                    <option value="0">Pending</option>
+                    <option value="1">Confirmed</option>
+                    <option value="2">Shipped</option>
+                    <option value="3">Delivered</option>
+                </select>
+                <span asp-validation-for="Order.OrderStatus" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label>Billing Address</label>
+                <div class="row">
+                    <div class="col-md-6">
+                        <label asp-for="Order.BillingAddress.Street"></label>
+                        <input asp-for="Order.BillingAddress.Street" class="form-control" />
+                        <span asp-validation-for="Order.BillingAddress.Street" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="Order.BillingAddress.City"></label>
+                        <input asp-for="Order.BillingAddress.City" class="form-control" />
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <label asp-for="Order.BillingAddress.County"></label>
+                        <input asp-for="Order.BillingAddress.County" class="form-control" />
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="Order.BillingAddress.PostalCode"></label>
+                        <input asp-for="Order.BillingAddress.PostalCode" class="form-control" />
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <label asp-for="Order.BillingAddress.Country"></label>
+                        <input asp-for="Order.BillingAddress.Country" class="form-control" />
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Delivery Address (Optional)</label>
+                <div class="row">
+                    <div class="col-md-6">
+                        <label asp-for="Order.DeliveryAddress.Street"></label>
+                        <input asp-for="Order.DeliveryAddress.Street" class="form-control" />
+                        <span asp-validation-for="Order.DeliveryAddress.Street" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="Order.DeliveryAddress.City"></label>
+                        <input asp-for="Order.DeliveryAddress.City" class="form-control" />
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <label asp-for="Order.DeliveryAddress.County"></label>
+                        <input asp-for="Order.DeliveryAddress.County" class="form-control" />
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="Order.DeliveryAddress.PostalCode"></label>
+                        <input asp-for="Order.DeliveryAddress.PostalCode" class="form-control" />
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <label asp-for="Order.DeliveryAddress.Country"></label>
+                        <input asp-for="Order.DeliveryAddress.Country" class="form-control" />
+                    </div>
+                </div>
+            </div>
+            <h4>Order Items</h4>
+            <div id="orderItemsContainer">
+                @for (int i = 0; i < Model.Order.OrderItems.Count; i++)
+                {
+                    <div class="order-item row mb-3" data-index="@i">
+                        <div class="col-md-4">
+                            <label>Product</label>
+                            <select asp-for="Order.OrderItems[i].ProductId" class="form-control" asp-items="@(new SelectList(Model.Products, "Id", "Name"))"></select>
+                            <span asp-validation-for="Order.OrderItems[i].ProductId" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-3">
+                            <label>Quantity</label>
+                            <input asp-for="Order.OrderItems[i].Quantity" class="form-control" type="number" />
+                            <span asp-validation-for="Order.OrderItems[i].Quantity" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-3">
+                            <label>Price</label>
+                            <input asp-for="Order.OrderItems[i].Price" class="form-control" type="number" step="0.01" />
+                            <span asp-validation-for="Order.OrderItems[i].Price" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-2">
+                            <label>&nbsp;</label><br />
+                            <button type="button" class="btn btn-danger btn-sm remove-item" @((i == 0) ? "style='display:none;'" : "")>Remove</button>
+                        </div>
+                    </div>
+                }
+            </div>
+            <button type="button" id="addItemBtn" class="btn btn-secondary">Add Item</button>
+            <div class="form-group mt-3">
+                <label>Total Order Value:</label>
+                <input type="text" id="totalValue" class="form-control" readonly />
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-page="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <script>
+        let itemIndex = @Model.Order.OrderItems.Count;
+
+        document.getElementById('addItemBtn').addEventListener('click', function () {
+            const container = document.getElementById('orderItemsContainer');
+            const newItem = document.createElement('div');
+            newItem.className = 'order-item row mb-3';
+            newItem.setAttribute('data-index', itemIndex);
+            newItem.innerHTML = `
+                <div class="col-md-4">
+                    <label>Product</label>
+                    <select name="Order.OrderItems[${itemIndex}].ProductId" class="form-control">
+                        @foreach (var product in Model.Products)
+                        {
+                            <option value="@product.Id">@product.Name</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label>Quantity</label>
+                    <input name="Order.OrderItems[${itemIndex}].Quantity" class="form-control" type="number" />
+                </div>
+                <div class="col-md-3">
+                    <label>Price</label>
+                    <input name="Order.OrderItems[${itemIndex}].Price" class="form-control" type="number" step="0.01" />
+                </div>
+                <div class="col-md-2">
+                    <label>&nbsp;</label><br />
+                    <button type="button" class="btn btn-danger btn-sm remove-item">Remove</button>
+                </div>
+            `;
+            container.appendChild(newItem);
+            itemIndex++;
+            attachRemoveListeners();
+        });
+
+        function attachRemoveListeners() {
+            document.querySelectorAll('.remove-item').forEach(btn => {
+                btn.addEventListener('click', function () {
+                    this.closest('.order-item').remove();
+                    calculateTotal();
+                });
+            });
+        }
+
+        function parseDecimalInput(el) {
+            if (!el) return 0;
+            const raw = el.value || '';
+            const normalized = raw.replace(',', '.').trim();
+            const v = parseFloat(normalized);
+            return isNaN(v) ? 0 : v;
+        }
+
+        function calculateTotal() {
+            let total = 0;
+            document.querySelectorAll('.order-item').forEach(item => {
+                const quantity = parseDecimalInput(item.querySelector('input[name*="Quantity"]')) || 0;
+                const price = parseDecimalInput(item.querySelector('input[name*="Price"]')) || 0;
+                total += quantity * price;
+            });
+            document.getElementById('totalValue').value = total.toFixed(2);
+        }
+
+        document.addEventListener('input', function (e) {
+            if (e.target.name && (e.target.name.includes('Quantity') || e.target.name.includes('Price'))) {
+                calculateTotal();
+            }
+        });
+
+        attachRemoveListeners();
+        calculateTotal();
+
+        // Customer selection script
+        document.getElementById('customerInput').addEventListener('input', function () {
+            const selectedName = this.value;
+            const options = document.querySelectorAll('#customers option');
+            let selectedId = null;
+            options.forEach(option => {
+                if (option.value === selectedName) {
+                    selectedId = option.getAttribute('data-id');
+                }
+            });
+            document.getElementById('customerIdHidden').value = selectedId || '';
+        });
+
+        // Set initial value for edit
+        const initialCustomer = @Model.Customers.FirstOrDefault(c => c.Id == Model.CustomerId)?.Name;
+        if (initialCustomer) {
+            document.getElementById('customerInput').value = initialCustomer;
+            document.getElementById('customerIdHidden').value = @Model.CustomerId;
+        }
+    </script>
+}
