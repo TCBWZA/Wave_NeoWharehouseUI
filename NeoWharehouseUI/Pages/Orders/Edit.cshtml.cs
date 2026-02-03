@@ -103,22 +103,17 @@ namespace NeoWharehouseUI.Pages.Orders
             ModelState.Remove("Order.CustomerId");
 
             // Additional manual checks
-            if (Order.OrderItems.Any(item => item.Quantity <= 0))
+            if (Order.OrderItems?.Any(item => item.Quantity <= 0) == true)
             {
                 ModelState.AddModelError("", "All quantities must be greater than 0.");
             }
-            if (Order.OrderItems.Any(item => item.Price <= 0))
+            if (Order.OrderItems?.Any(item => item.Price <= 0) == true)
             {
                 ModelState.AddModelError("", "All prices must be greater than 0.");
             }
             if (!CustomerId.HasValue && string.IsNullOrEmpty(Order.CustomerEmail))
             {
-                ModelState.AddModelError("", "Either CustomerId or CustomerEmail must be provided.");
-            }
-
-            if (Order.OrderItems == null || !Order.OrderItems.Any())
-            {
-                ModelState.AddModelError("", "An order must have at least one item.");
+                ModelState.AddModelError("", "Customer must be provided.");
             }
 
             if (!ModelState.IsValid)

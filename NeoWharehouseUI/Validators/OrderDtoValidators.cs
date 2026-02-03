@@ -44,11 +44,13 @@ namespace NeoWharehouseUI.Validators
                 .IsInEnum().WithMessage("Invalid order status.");
 
             RuleFor(x => x.OrderItems)
-                .NotEmpty().WithMessage("At least one order item is required.")
-                .Must(items => items.Count > 0).WithMessage("At least one order item is required.");
+                .Must(items => items != null && items.Count > 0)
+                .WithMessage("At least one order item is required.")
+                .When(x => x.OrderItems != null); 
 
             RuleForEach(x => x.OrderItems)
-                .SetValidator(new CreateOrderItemDtoValidator());
+                .SetValidator(new CreateOrderItemDtoValidator())
+                .When(x => x.OrderItems != null);
         }
     }
 
@@ -108,11 +110,13 @@ namespace NeoWharehouseUI.Validators
                 .IsInEnum().WithMessage("Invalid order status.");
 
             RuleFor(x => x.OrderItems)
-                .NotEmpty().WithMessage("At least one order item is required.")
-                .Must(items => items.Count > 0).WithMessage("At least one order item is required.");
+                .Must(items => items != null && items.Count > 0)
+                .WithMessage("At least one order item is required.");
+                //.When(x => x.OrderItems != null);
 
             RuleForEach(x => x.OrderItems)
-                .SetValidator(new CreateOrderItemDtoValidator());
+                .SetValidator(new CreateOrderItemDtoValidator())
+                .When(x => x.OrderItems != null);
         }
     }
 }

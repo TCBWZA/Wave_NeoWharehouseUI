@@ -24,7 +24,8 @@ namespace NeoWharehouseUI.Models
         public AddressDto BillingAddress { get; set; }
         public AddressDto? DeliveryAddress { get; set; }
         public OrderStatus OrderStatus { get; set; }
-        public List<CreateOrderItemDto> OrderItems { get; set; }
+        [System.ComponentModel.DataAnnotations.Required(ErrorMessage = "At least one order item is required.")]
+        public List<CreateOrderItemDto> OrderItems { get; set; } = new();
     }
 
     public class UpdateOrderDto
@@ -36,7 +37,8 @@ namespace NeoWharehouseUI.Models
         public AddressDto BillingAddress { get; set; }
         public AddressDto? DeliveryAddress { get; set; }
         public OrderStatus OrderStatus { get; set; }
-        public List<CreateOrderItemDto> OrderItems { get; set; }
+        [System.ComponentModel.DataAnnotations.Required(ErrorMessage = "At least one order item is required.")]
+        public List<CreateOrderItemDto> OrderItems { get; set; } = new();
     }
 
     public class OrderItemDto
